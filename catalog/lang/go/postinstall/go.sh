@@ -3,13 +3,13 @@ set -e
 
 script_dir=$(dirname "$0")
 
-if [[ -r $script_dir/go-extra ]]; then
+if [[ -r $script_dir/go-extra.sh ]]; then
   # Use extra script to override versions and install additional go tools.
   # It is recommended to pin versions only when it is strictly necessary (e.g. for compatibility reason),
   # as the specified versions might get obsolete quickly.
   # GOLANGCI_LINT_VERSION=v1.59.0
   # MOCKGEN_VERSION=v0.4.0
-  source ${script_dir}/go-extra
+  source ${script_dir}/go-extra.sh
 fi
 
 # go tools that go.nvim depends on but not installed here are below
