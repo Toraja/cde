@@ -92,8 +92,6 @@ compose cde +args: (validate-cde cde)
 	TZ=(cat /etc/timezone) \
 	{{compose_cmd}} $flag {{args}}
 
-up cde: (compose cde 'up --no-recreate --no-build --pull never')
-
 start cde: (compose cde 'up --detach --no-recreate --no-build --pull never')
 
 enter cde: (start cde) (compose cde 'exec cde fish')
