@@ -36,7 +36,7 @@
   just host-setup/ repositories ansible
   ```
   ```sh
-  just host-setup/ playbook::<recipe>
+  just host-setup/ playbooks::<recipe>
   ```
 
 ## WSL
