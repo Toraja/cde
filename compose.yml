@@ -21,6 +21,7 @@ services:
       - type: bind
         source: /var/run/docker.sock
         target: /var/run/docker.sock
+        read_only: true
       - type: bind
         source: "~"
         target: /home/${USER:?}/.cde/mnt/hosthome
