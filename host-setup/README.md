@@ -30,6 +30,11 @@
   ```sh
   host-setup/first-step.sh
   ```
+- Restart shell session or source bashrc to activate mise tools
+  ```sh
+  . ~/.bashrc
+  ```
+
 - Run recipes in `justfile`.  
   `repositories` and `ansible` must be run first, then playbook recipes can be run in any order.
   ```sh
