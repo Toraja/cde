@@ -25,10 +25,9 @@
   ```sh
   cp .env.example .env
   ```
-- Make sure `curl` is installed.
 - Setup prerequisite stuff.
   ```sh
-  host-setup/first-step.sh
+  host-setup/first-step/main.sh
   ```
 - Restart shell session or source bashrc to activate mise tools
   ```sh
