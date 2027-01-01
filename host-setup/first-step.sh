@@ -41,21 +41,34 @@ _ghrls() {
   ghrls completion fish >~/.config/fish/completions/ghrls.fish
 }
 
+_encrypt() {
+  email='cde@localhost'
+
+  read -s -p 'Enter GPG key passphrase: ' pass
+  printf '%s' "$pass" | gpg --batch --pinentry-mode loopback --passphrase-fd "0" --quick-generate-key "cde <${email}>" default default 1y
+  unset pass
+
+  sops encrypt --pgp $(gpg --with-colons --fingerprint "$email" | awk -F: '$1=="fpr" {print $10; exit}') $repo_root/.env >$repo_root/.enc.env
+
+  rm $repo_root/.env
+}
+
 main() {
   _base
   _bashrc
   _mise
   _mise_install
   _ghrls
+  _encrypt
 }
 
 if [[ $# -eq 0 ]]; then
   main
 else
   case "${1}" in
-  _base | _bashrc | _mise | _mise_install | _ghrls) "$@" ;;
+  _base | _bashrc | _mise | _mise_install | _ghrls | _encrypt) "$@" ;;
   *)
-    echo "Usage: $0 [_base | _bashrc | _mise | _mise_install | _ghrls]" >&2; exit 1
+    echo "Usage: $0 [_base | _bashrc | _mise | _mise_install | _ghrls | _encrypt]" >&2; exit 1
     ;;
   esac
 fi
